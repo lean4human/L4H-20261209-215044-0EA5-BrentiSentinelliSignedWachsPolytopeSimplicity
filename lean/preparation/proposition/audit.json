@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For m = 1 the domain is {-2,-1,1,2}. The antecedent excludes m = 0, in accordance with Conjecture 6.4.",
+      "clause": "signed-domain",
+      "conclusion": "The signed domain is available to the subsequent bijections and both their forward and inverse index maps, as required to define the polytope.",
+      "definitions": "The subtype excludes zero and bounds the absolute value by n. Substituting n = 2*m yields precisely the signed set in the manuscript and §2, p. 5.",
+      "dependencies": "This helper uses integer absolute value, nonzero subtype membership and the natural-to-integer coercion, all from Mathlib.",
+      "hypotheses": "The target assumes 0 < m for a natural number m. This expresses the paper’s convention that P denotes positive integers.",
+      "nonvacuity": "For every allowed m both 1 and -1 lie in the subtype, and the identity signed permutation supplies a witness in the eventual hull.",
+      "quantifiers": "The surrounding statement quantifies each positive integer m. With n = 2*m the subtype represents all and only its signed positions.",
+      "scope_and_credit": "The signed set and positivity convention are those of Brenti and Sentinelli, §2, pp. 2 and 5 of arXiv:2212.04932v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity and full sign reversal preserve the nonzero signed domain even for m = 1. Sign symmetry at negative indexes is equivalent to that at their positives.",
+      "clause": "signed-bijection",
+      "conclusion": "The first conjunct cuts down precisely to signed permutations B_(2m), before the source’s Wachs condition further restricts the set.",
+      "definitions": "Equiv.Perm gives a bijection on the signed integer subtype. brentiSentinelliNegPosition forms its sign-negated position, preserving the subtype bounds.",
+      "dependencies": "Equiv.Perm, subtype value projection, integer negation and the defined negation helper express the group membership in Mathlib.",
+      "hypotheses": "The same permutation must be bijective and satisfy sign symmetry. No restriction to positive images or to an unsigned symmetric group is imposed.",
+      "nonvacuity": "The identity permutation is a concrete signed bijection for every positive m and satisfies the displayed sign equation at every position.",
+      "quantifiers": "The predicate tests every signed position. The manuscript tests every positive position, and the negative positions follow from the same identity applied to their positives.",
+      "scope_and_credit": "Brenti and Sentinelli define B_n and its window notation in §2, p. 5. The Lean predicate faithfully specializes B_n to n = 2*m.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When m = 1 the single pair is (1,2). For arbitrary m the final pair (2m−1,2m) is included. Opposite positions −1 and 1 have distance two.",
+      "clause": "wachs-inverse-pairs",
+      "conclusion": "Together with sign symmetry, this exactly selects W(B_(2m)) from the signed group as defined in §2 and restated in §4, p. 19.",
+      "definitions": "The paper’s involution i* exchanges adjacent odd and even positive values for even n. The inverse images are distinct by bijectivity, so the source inequality ≤ 1 is equivalent to equality 1.",
+      "dependencies": "The positive-index helper, Fin bounds, inverse equivalence σ.symm, integer subtraction and absolute value implement the source’s predicate.",
+      "hypotheses": "The inverse is the inverse of the signed bijection and is evaluated at two positive values. Subtracting the subtype values uses the actual signed integer positions.",
+      "nonvacuity": "For the identity signed permutation each tested inverse pair is consecutive, so every positive m has at least one qualifying window.",
+      "quantifiers": "Fin m ranges from 0 through m−1; the positive-position conversion adds one. Consequently it tests every pair (2j−1,2j) for the paper’s j = 1 through m.",
+      "scope_and_credit": "Brenti and Sentinelli define the pairing in §2, p. 4, and the signed Wachs condition in §2, p. 6 and §4, p. 19.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The hull for m = 1 uses the two coordinates σ(1) and σ(2). Every greater positive m retains all 2*m coordinates without omitting a final block.",
+      "clause": "convex-hull",
+      "conclusion": "The resulting real set is exactly the convex hull of the source-defined windows, with the correct even ambient dimension.",
+      "definitions": "Fin (2*m) → ℝ is the real coordinate space, with the index-to-position map i ↦ i+1 matching the window. The real convexHull operation gives c(W(B_(2m))).",
+      "dependencies": "Mathlib supplies real convexHull, the Pi-type vector space and the integer-to-real coercion. The local signed Wachs predicate determines the generators.",
+      "hypotheses": "Each generating vector comes from a signed Wachs permutation as defined by the preceding obligations. The existential describes the entire generator set.",
+      "nonvacuity": "The identity supplies a generating vector, and swapping 1 and 2 compatibly with sign symmetry gives another. The generating set is finite because the signed domain is finite.",
+      "quantifiers": "For each allowed m the generator set consists of exactly those real vectors obtained from some qualifying signed permutation. The convex hull uses every such generator.",
+      "scope_and_credit": "The hull c(W(B_n)) in R^n is introduced in §6, p. 36, and the window convention is stated in §2, p. 5. Conjecture 6.4 specializes n to 2m.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantifier begins at m = 1 and has no finite upper bound. The affine dimension is used even if the polytope lies in a proper affine subspace. The odd-size B3 counterexample is outside the stated family.",
+      "clause": "simple-polytope",
+      "conclusion": "Nat.card counts all one-dimensional faces containing v, and Module.finrank ℝ (affineSpan ℝ P).direction gives the affine dimension of P. For a finite polytope its face set is finite, so the count has the intended meaning.",
+      "definitions": "A vertex of a polytope is an extreme point. The segment criterion expresses extremality. A face in Lean is a convex subset F of P containing both endpoints whenever an open segment in P meets F. The additional affine finrank = 1 selects edges.",
+      "dependencies": "Mathlib openSegment, convexHull, Convex, affineSpan, finrank and Nat.card provide the ambient geometry, dimension and cardinality. The local face predicate explicitly requires subset, convexity, endpoint closure and dimension one.",
+      "hypotheses": "The assumptions are only positivity, membership in the exact signed hull and extremality of v. The hull is a nonempty convex hull of finitely many windows, hence a polytope.",
+      "nonvacuity": "The finite generator set contains the identity window. A nonempty finite-dimensional polytope has vertices and finitely many faces, so both the vertex implication and its edge count have their geometric content.",
+      "quantifiers": "The target is universal over all positive natural m and every v in the hull satisfying the extreme-point criterion, with a separate count at each such vertex.",
+      "scope_and_credit": "The positive assertion is Conjecture 6.4 of Francesco Brenti and Paolo Sentinelli, §6, p. 36. The authors verified m ≤ 3 on p. 37, while the pinned TrureTuring dossier records a later all-orders solution and reported Mathlib replay.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The one-dimensionality condition excludes empty and zero-dimensional faces. The use of affine dimension handles the dimension of the hull intrinsically at every m.",
+      "clause": "one-dimensional-face",
+      "conclusion": "The counted subtype consists of all geometric edges of P which contain v, with each face counted once by its underlying set.",
+      "definitions": "The open-segment endpoint condition is the face property for a convex subset of a convex set. The affine direction module of F has real finrank one precisely for one-dimensional faces.",
+      "dependencies": "The explicit subset and convex-face properties use Mathlib’s real convexity and open segments, and affineSpan.direction supplies the dimension for each face.",
+      "hypotheses": "The predicate includes F ⊆ P and Convex ℝ F, and the parent target requires v ∈ F. Hull finiteness ensures that there are finitely many distinct faces.",
+      "nonvacuity": "The predicate is evaluated on an actual nonempty finite polytope generated by signed windows. In that setting the standard face definition has the usual finite set of edges.",
+      "quantifiers": "Each counted F is tested against every pair of points x,y in P, and incidences are counted for each extreme point v of P in the enclosing target.",
+      "scope_and_credit": "This clause expands the standard geometric meaning of simplicity used in the paper’s Conjecture 6.4, matching the frozen manuscript’s wording.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "43b2d88fe093a3d250c6b761732ebb410c553192c29273eee56b4345944213c6",
+  "repository": "lean4human/L4H-20261209-215044-0EA5-BrentiSentinelliSignedWachsPolytopeSimplicity",
+  "reviewer_operation": "site-review-fviDFCAozkPpSiqvuPUOBKgMCtqvFeoiWC1NFa1HpRM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source was checked against arXiv:2212.04932v1, §2 pp. 2, 4–6, §4 p. 19 and §6 pp. 36–37. The frozen English manuscript covers exactly the even signed Wachs hull, its positive integer parameter and the universal simplicity assertion. The actual decoded English and Chinese publication fields agree with the mathematical definitions and quantifiers, and all 32 localized formula occurrences match the same-version KaTeX records with empty warning arrays. The Lean domain, signed bijections, inverse-position pairs, real window hull, extreme points, one-dimensional convex faces and intrinsic affine dimension account for each source obligation. The finite checks reported by the authors do not restrict the target or change its attribution. The pinned dossier supports recording a later solution report, and the distinct companion questions remain separately identified.",
+  "source_digest": "bdd2e0483f073b88a7f0045a4d741c96c3198d224399b93bcb1a3fa2cec20b45",
+  "target_id": "proposition"
+}

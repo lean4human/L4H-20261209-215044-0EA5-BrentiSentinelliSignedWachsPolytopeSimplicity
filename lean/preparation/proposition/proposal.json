@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $m\\ge 1$ be an integer and $[\\pm 2m]=\\{-2m,\\ldots,-1,1,\\ldots,2m\\}$.",
+      "id": "signed-domain",
+      "lean_fragment": "{i : ℤ // i ≠ 0 ∧ |i| ≤ (n : ℤ)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A signed Wachs permutation of size $2m$ is a bijection $\\sigma:[\\pm 2m]\\to[\\pm 2m]$ such that $\\sigma(-i)=-\\sigma(i)$ for $1\\le i\\le 2m$",
+      "id": "signed-bijection",
+      "lean_fragment": "(σ : Equiv.Perm (BrentiSentinelliSignedPosition (2 * m))) : Prop :=\n  (∀ i, (σ (brentiSentinelliNegPosition i)).val = -(σ i).val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$|\\sigma^{-1}(2j-1)-\\sigma^{-1}(2j)|=1$ for $1\\le j\\le m$. The latter distance is computed by subtracting the signed integer positions.",
+      "id": "wachs-inverse-pairs",
+      "lean_fragment": "∀ j : Fin m,\n    let a : Fin (2 * m) := ⟨2 * j.val, by\n      have hj := j.isLt\n      omega⟩\n    let b : Fin (2 * m) := ⟨2 * j.val + 1, by\n      have hj := j.isLt\n      omega⟩\n    |(σ.symm (brentiSentinelliPositivePosition a)).val -\n      (σ.symm (brentiSentinelliPositivePosition b)).val| = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $P_m=c(W(B_{2m}))$ be the convex hull in $\\mathbb{R}^{2m}$ of the windows $(\\sigma(1),\\ldots,\\sigma(2m))$ of all signed Wachs permutations of size $2m$.",
+      "id": "convex-hull",
+      "lean_fragment": "convexHull ℝ {x | ∃ σ : Equiv.Perm (BrentiSentinelliSignedPosition (2 * m)),\n    brentiSentinelliIsSignedWachs m σ ∧\n    x = fun i => ((σ (brentiSentinelliPositivePosition i)).val : ℝ)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $P_m$ is simple for every integer $m\\ge 1$. That is, at each vertex of $P_m$, the number of incident one-dimensional faces equals the dimension of the affine span of $P_m$.",
+      "id": "simple-polytope",
+      "lean_fragment": "∀ m : ℕ, 0 < m →\n    let P := brentiSentinelliSignedWachsHull m\n    ∀ v ∈ P,\n      (∀ x ∈ P, ∀ y ∈ P, v ∈ openSegment ℝ x y → x = y) →\n      Nat.card {F : Set (Fin (2 * m) → ℝ) // brentiSentinelliIsEdge P F ∧ v ∈ F} =\n        Module.finrank ℝ (affineSpan ℝ P).direction",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the number of incident one-dimensional faces equals the dimension of the affine span",
+      "id": "one-dimensional-face",
+      "lean_fragment": "F ⊆ P ∧ Convex ℝ F ∧\n    (∀ x ∈ P, ∀ y ∈ P, (∃ z ∈ F, z ∈ openSegment ℝ x y) → x ∈ F ∧ y ∈ F) ∧\n    Module.finrank ℝ (affineSpan ℝ F).direction = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0713e21f28c824fd8e0e49304d65b0e3a9a4e3da",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target expresses the signed permutation domain, sign symmetry and inverse-position pairing directly, then formulates polytope simplicity using extreme points, one-dimensional convex faces and affine dimension.",
+      "credit": "Francesco Brenti and Paolo Sentinelli proposed Conjecture 6.4 in arXiv:2212.04932v1 (2022), §6, p. 36, and reported checks through m = 3 on p. 37. The pinned TrureTuring dossier records a subsequent all-orders solution and reports a Mathlib replay. Its importable formal declaration is not supplied in the present evidence.",
+      "motivation": "Brenti and Sentinelli study order structures of Wachs permutations and ask about the geometry of the convex hulls of their windows. Simplicity determines the number of edges incident with each vertex in every even signed size.",
+      "statement": "Let $P_m=c(W(B_{2m}))$ be the convex hull in $\\mathbb{R}^{2m}$ of the windows $(\\sigma(1),\\ldots,\\sigma(2m))$ of all signed Wachs permutations of size $2m$.\n\nProve that $P_m$ is simple for every integer $m\\ge 1$. That is, at each vertex of $P_m$, the number of incident one-dimensional faces equals the dimension of the affine span of $P_m$.",
+      "title": "Brenti–Sentinelli Conjecture 6.4 on the simplicity of signed Wachs polytopes"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 目标逐项表示带符号整数位置、置换的符号对称性、逆像配对条件和实凸包，并用极点、一维凸面及仿射维数陈述多面体简单性。",
+      "credit": "Francesco Brenti 和 Paolo Sentinelli 于 2022 年在 arXiv:2212.04932v1 第 6 节第 36 页提出猜想 6.4，第 37 页报告 m≤3 的检验。固定 TrureTuring 档案记载后续全阶解答及 Mathlib 回放，目前证据缺少可导入的正式 Lean 声明。",
+      "motivation": "Brenti 和 Sentinelli 在研究 Wachs 置换的序结构时提出其窗口凸包的几何问题。简单性刻画每种偶数规模带符号 Wachs 多面体的顶点关联边数。",
+      "statement": "令 $P_m=c(W(B_{2m}))$ 为所有规模为 $2m$ 的带符号 Wachs 置换的窗口向量 $(\\sigma(1),\\ldots,\\sigma(2m))$ 在 $\\mathbb{R}^{2m}$ 中的凸包。\n\n证明对每个整数 $m\\ge 1$，$P_m$ 都是简单多面体。即在 $P_m$ 的每个顶点处，与该顶点关联的一维面的数量等于 $P_m$ 的仿射张成空间的维数。",
+      "title": "Brenti–Sentinelli 猜想 6.4 关于带符号 Wachs 多面体的简单性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-215044-0EA5-BrentiSentinelliSignedWachsPolytopeSimplicity",
+  "review_scope": {
+    "boundary_cases": "The first parameter is m = 1, including the last and only adjacent pair. The conjecture omits m = 0 and odd sizes. No upper bound is added, and the affine dimension remains intrinsic.",
+    "correspondence": {
+      "conclusion": "For each vertex of the real hull, the number of incident convex faces having affine dimension one equals the affine dimension of the entire hull, which is the definition of a simple polytope.",
+      "correspondence": "Signed integer subtypes, Equiv.Perm and Fin indices reproduce the signed set and its window coordinates. The convexFace property is written explicitly and the dimension uses the direction of the affine span, preserving the intrinsic dimension.",
+      "definitions": "Paper §2 defines positive integers, the adjacent-value involution, signed permutations and windows. §4, p. 19 restates the Wachs condition. In even size the inverse-position inequality becomes equality one since the two inverse images are distinct integers.",
+      "hypotheses": "Only m > 0 and the source-defined signed Wachs condition constrain the family. The Lean target introduces the vertex criterion to quantify exactly over the vertices of that hull.",
+      "reviewer": "site-review-fviDFCAozkPpSiqvuPUOBKgMCtqvFeoiWC1NFa1HpRM",
+      "scope": "The complete positive assertion of Conjecture 6.4 is registered. The paper’s finite verification through m = 3 is supporting evidence, and Conjectures 6.1–6.3 and Problem 1 are individually registered distinct propositions.",
+      "source_statement": "Conjecture 6.4, §6, p. 36 of arXiv:2212.04932v1: Let m be a positive integer. Then the convex hull of W(B_(2m)) is a simple polytope."
+    },
+    "dependencies": "The target imports Mathlib. Local definitions of signed positions, the Wachs predicate, the convex hull and the one-dimensional face predicate supply all objects in the stated target.",
+    "domains": "The index m is a positive natural number and signed positions are nonzero integers of absolute value at most 2*m. The window is a point of the real vector space of 2*m coordinates.",
+    "nonvacuity": "The identity signed permutation qualifies for every positive m, so the hull is nonempty. Finite generation gives a polytope with vertices and a finite collection of faces, ensuring that the universal vertex condition and Nat.card have their usual meanings.",
+    "preparer": "site-publication-0713e21f28c824fd8e0e49304d65b0e3a9a4e3da",
+    "reviewer": "site-review-fviDFCAozkPpSiqvuPUOBKgMCtqvFeoiWC1NFa1HpRM",
+    "source_sha256": "bdd2e0483f073b88a7f0045a4d741c96c3198d224399b93bcb1a3fa2cec20b45",
+    "target_digest": "129e4a00a201efdb3496acd8eb4a3ae55aa39e8cadad52941537f186622ad89f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Francesco Brenti",
+      "Paolo Sentinelli"
+    ],
+    "locator": "arXiv:2212.04932v1. §6, Conjecture 6.4, p. 36. The signed permutations and their windows are defined in §2, p. 5, and the signed Wachs condition in §4, p. 19. The authors report their finite verification on p. 37.",
+    "path": "README.md",
+    "prior_credit": "Francesco Brenti and Paolo Sentinelli posed Conjecture 6.4 and reported its verification for m ≤ 3. TrureTuring subsequently gave a solution for every positive m, and its dossier records a Mathlib replay for the signed convex hull.",
+    "revision": "0713e21f28c824fd8e0e49304d65b0e3a9a4e3da",
+    "sha256": "bdd2e0483f073b88a7f0045a4d741c96c3198d224399b93bcb1a3fa2cec20b45"
+  },
+  "source_digest": "bdd2e0483f073b88a7f0045a4d741c96c3198d224399b93bcb1a3fa2cec20b45",
+  "sources": {
+    "README.md": {
+      "sha256": "bdd2e0483f073b88a7f0045a4d741c96c3198d224399b93bcb1a3fa2cec20b45"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Signed integer positions of absolute value at most n. -/\nabbrev BrentiSentinelliSignedPosition (n : ℕ) :=\n  {i : ℤ // i ≠ 0 ∧ |i| ≤ (n : ℤ)}\n\n/-- The positive position numbered one higher than its Lean index. -/\ndef brentiSentinelliPositivePosition {n : ℕ} (i : Fin n) :\n    BrentiSentinelliSignedPosition n := by\n  have hi : (i.val : ℤ) < (n : ℤ) := by exact_mod_cast i.isLt\n  have hnonneg : 0 ≤ (i.val : ℤ) + 1 := by omega\n  refine ⟨(i.val : ℤ) + 1, ?_, ?_⟩\n  · omega\n  · rw [abs_of_nonneg hnonneg]\n    omega\n\ndef brentiSentinelliNegPosition {n : ℕ} (i : BrentiSentinelliSignedPosition n) :\n    BrentiSentinelliSignedPosition n :=\n  ⟨-i.val, neg_ne_zero.mpr i.property.1, by simpa only [abs_neg] using i.property.2⟩\n\n/-- Signed permutations whose inverse positions of each positive pair differ by one. -/\ndef brentiSentinelliIsSignedWachs (m : ℕ)\n    (σ : Equiv.Perm (BrentiSentinelliSignedPosition (2 * m))) : Prop :=\n  (∀ i, (σ (brentiSentinelliNegPosition i)).val = -(σ i).val) ∧\n  ∀ j : Fin m,\n    let a : Fin (2 * m) := ⟨2 * j.val, by\n      have hj := j.isLt\n      omega⟩\n    let b : Fin (2 * m) := ⟨2 * j.val + 1, by\n      have hj := j.isLt\n      omega⟩\n    |(σ.symm (brentiSentinelliPositivePosition a)).val -\n      (σ.symm (brentiSentinelliPositivePosition b)).val| = 1\n\n/-- The real convex hull of the windows of all signed Wachs permutations of size 2m. -/\nnoncomputable def brentiSentinelliSignedWachsHull (m : ℕ) :\n    Set (Fin (2 * m) → ℝ) :=\n  convexHull ℝ {x | ∃ σ : Equiv.Perm (BrentiSentinelliSignedPosition (2 * m)),\n    brentiSentinelliIsSignedWachs m σ ∧\n    x = fun i => ((σ (brentiSentinelliPositivePosition i)).val : ℝ)}\n\n/-- An edge is a convex face of affine dimension one. -/\ndef brentiSentinelliIsEdge {n : ℕ} (P F : Set (Fin n → ℝ)) : Prop :=\n  F ⊆ P ∧ Convex ℝ F ∧\n    (∀ x ∈ P, ∀ y ∈ P, (∃ z ∈ F, z ∈ openSegment ℝ x y) → x ∈ F ∧ y ∈ F) ∧\n    Module.finrank ℝ (affineSpan ℝ F).direction = 1\n\n/-- Brenti–Sentinelli, Conjecture 6.4. Every vertex is incident to as many\nedges as the affine dimension of the signed Wachs polytope. -/\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 0 < m →\n    let P := brentiSentinelliSignedWachsHull m\n    ∀ v ∈ P,\n      (∀ x ∈ P, ∀ y ∈ P, v ∈ openSegment ℝ x y → x = y) →\n      Nat.card {F : Set (Fin (2 * m) → ℝ) // brentiSentinelliIsEdge P F ∧ v ∈ F} =\n        Module.finrank ℝ (affineSpan ℝ P).direction\n",
+    "state": "preparing",
+    "target_digest": "129e4a00a201efdb3496acd8eb4a3ae55aa39e8cadad52941537f186622ad89f"
+  },
+  "target_id": "proposition"
+}
