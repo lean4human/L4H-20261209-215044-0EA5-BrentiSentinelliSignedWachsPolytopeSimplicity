@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-215044-0EA5-BrentiSentinelliSignedWachsPolytopeSimplicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $P_m=c(W(B_{2m}))$ be the convex hull in $\\mathbb{R}^{2m}$ of the windows $(\\sigma(1),\\ldots,\\sigma(2m))$ of all signed Wachs permutations of size $2m$.\n\nProve that $P_m$ is simple for every integer $m\\ge 1$. That is, at each vertex of $P_m$, the number of incident one-dimensional faces equals the dimension of the affine span of $P_m$.",
+          "title": "Brenti–Sentinelli Conjecture 6.4 on the simplicity of signed Wachs polytopes",
+          "value": "Simplicity determines the local degree of the edge graph of the signed Wachs polytope in every even size."
+        },
+        "zh": {
+          "statement": "令 $P_m=c(W(B_{2m}))$ 为所有规模为 $2m$ 的带符号 Wachs 置换的窗口向量 $(\\sigma(1),\\ldots,\\sigma(2m))$ 在 $\\mathbb{R}^{2m}$ 中的凸包。\n\n证明对每个整数 $m\\ge 1$，$P_m$ 都是简单多面体。即在 $P_m$ 的每个顶点处，与该顶点关联的一维面的数量等于 $P_m$ 的仿射张成空间的维数。",
+          "title": "Brenti–Sentinelli 猜想 6.4 关于带符号 Wachs 多面体的简单性",
+          "value": "简单性确定了每种偶数规模的带符号 Wachs 多面体的边图中各顶点的度数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Francesco Brenti",
+          "Paolo Sentinelli"
+        ],
+        "locator": "arXiv:2212.04932v1. §6, Conjecture 6.4, p. 36. The signed permutations and their windows are defined in §2, p. 5, and the signed Wachs condition in §4, p. 19. The authors report their finite verification on p. 37.",
+        "path": "README.md",
+        "prior_credit": "Francesco Brenti and Paolo Sentinelli posed Conjecture 6.4 and reported its verification for m ≤ 3. TrureTuring subsequently gave a solution for every positive m, and its dossier records a Mathlib replay for the signed convex hull.",
+        "revision": "0713e21f28c824fd8e0e49304d65b0e3a9a4e3da",
+        "sha256": "bdd2e0483f073b88a7f0045a4d741c96c3198d224399b93bcb1a3fa2cec20b45"
+      },
+      "state": "preparing",
+      "target_digest": "129e4a00a201efdb3496acd8eb4a3ae55aa39e8cadad52941537f186622ad89f"
+    }
+  }
 }
