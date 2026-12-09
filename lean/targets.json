@@ -24,6 +24,30 @@
           "value": "简单性确定了每种偶数规模的带符号 Wachs 多面体的边图中各顶点的度数。"
         }
       },
+      "review": {
+        "boundary_cases": "The first parameter is m = 1, including the last and only adjacent pair. The conjecture omits m = 0 and odd sizes. No upper bound is added, and the affine dimension remains intrinsic.",
+        "correspondence": {
+          "conclusion": "For each vertex of the real hull, the number of incident convex faces having affine dimension one equals the affine dimension of the entire hull, which is the definition of a simple polytope.",
+          "correspondence": "Signed integer subtypes, Equiv.Perm and Fin indices reproduce the signed set and its window coordinates. The convexFace property is written explicitly and the dimension uses the direction of the affine span, preserving the intrinsic dimension.",
+          "definitions": "Paper §2 defines positive integers, the adjacent-value involution, signed permutations and windows. §4, p. 19 restates the Wachs condition. In even size the inverse-position inequality becomes equality one since the two inverse images are distinct integers.",
+          "hypotheses": "Only m > 0 and the source-defined signed Wachs condition constrain the family. The Lean target introduces the vertex criterion to quantify exactly over the vertices of that hull.",
+          "reviewer": "site-review-fviDFCAozkPpSiqvuPUOBKgMCtqvFeoiWC1NFa1HpRM",
+          "scope": "The complete positive assertion of Conjecture 6.4 is registered. The paper’s finite verification through m = 3 is supporting evidence, and Conjectures 6.1–6.3 and Problem 1 are individually registered distinct propositions.",
+          "source_statement": "Conjecture 6.4, §6, p. 36 of arXiv:2212.04932v1: Let m be a positive integer. Then the convex hull of W(B_(2m)) is a simple polytope."
+        },
+        "dependencies": "The target imports Mathlib. Local definitions of signed positions, the Wachs predicate, the convex hull and the one-dimensional face predicate supply all objects in the stated target.",
+        "domains": "The index m is a positive natural number and signed positions are nonzero integers of absolute value at most 2*m. The window is a point of the real vector space of 2*m coordinates.",
+        "evidence": {
+          "audit_sha256": "d0ae5abd71386945d6cf3b2d90d8463e781fb12aef75c503d78c4647e3e588f1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "43b2d88fe093a3d250c6b761732ebb410c553192c29273eee56b4345944213c6"
+        },
+        "nonvacuity": "The identity signed permutation qualifies for every positive m, so the hull is nonempty. Finite generation gives a polytope with vertices and a finite collection of faces, ensuring that the universal vertex condition and Nat.card have their usual meanings.",
+        "preparer": "site-publication-0713e21f28c824fd8e0e49304d65b0e3a9a4e3da",
+        "reviewer": "site-review-fviDFCAozkPpSiqvuPUOBKgMCtqvFeoiWC1NFa1HpRM",
+        "source_sha256": "bdd2e0483f073b88a7f0045a4d741c96c3198d224399b93bcb1a3fa2cec20b45",
+        "target_digest": "129e4a00a201efdb3496acd8eb4a3ae55aa39e8cadad52941537f186622ad89f"
+      },
       "source": {
         "authors": [
           "Francesco Brenti",
@@ -35,7 +59,7 @@
         "revision": "0713e21f28c824fd8e0e49304d65b0e3a9a4e3da",
         "sha256": "bdd2e0483f073b88a7f0045a4d741c96c3198d224399b93bcb1a3fa2cec20b45"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "129e4a00a201efdb3496acd8eb4a3ae55aa39e8cadad52941537f186622ad89f"
     }
   }
